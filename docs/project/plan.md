@@ -705,3 +705,31 @@ and what it would cost, and a list of what is deliberately not worth building. T
 cheapest real wins named there: the glossary UI, which is implemented and tested and never
 populated; a local LLM translator, which the provider port was designed for; and speaker
 diarization.
+
+## Session handoff · 2026-11-28
+
+- **Release.** The annotated `v0.5.8` tag points to `918b1ab`.
+  The public release includes the wheel and source archive. The public GHCR tags
+  `0.5.8` and `latest` resolve to the same Linux amd64 and arm64 images.
+  [Release](https://github.com/marcelpetrick/GermanDubI/releases/tag/v0.5.8)
+  [Release workflow](https://github.com/marcelpetrick/GermanDubI/actions/runs/46072365490)
+- **Dependencies.** Commit `8a06c18` refreshed the Python and Node pins, lockfiles, and
+  GitHub Actions. It includes OpenTelemetry API 1.45.2. Dependabot PR #7 was closed with a
+  disposition comment, and alert #45 was marked fixed. The lock resolves certifi to
+  `2026.11.20`. The TypeScript, PyAV, and CUDA 12 compatibility pins are explained above.
+  [PR comment](https://github.com/marcelpetrick/GermanDubI/pull/7#issuecomment-7220319523)
+  [Alert](https://github.com/marcelpetrick/GermanDubI/security/dependabot/45)
+- **Documentation and review.** The README describes the shipped app and includes Docker,
+  audit, and stack badges. The release guide now covers pushing one tag and retrying failed
+  jobs. The branch matched `origin/main` when `reviewBranch` ran. A separate review of the
+  release range corrected the release and registry guidance and checked local links across
+  all 26 tracked Markdown files.
+- **Verification.** The full local pipeline, GitHub CI, dependency audit, and release workflow
+  passed for `v0.5.8`. A real GPU dub passed during the dependency refresh. The published
+  `v0.5.7` image served the UI and API on amd64, and both Compose services reached healthy.
+  [Main CI](https://github.com/marcelpetrick/GermanDubI/actions/runs/46071710790)
+  [Dependency audit](https://github.com/marcelpetrick/GermanDubI/actions/runs/46071710716)
+- **When work resumes.** Review the outstanding items above. GPU container verification
+  still needs an NVIDIA Container Toolkit host. Optional registry publishing, the accepted
+  provider advisories, and the remaining review findings are tracked separately. No release
+  or CI job was pending at handoff.
