@@ -43,7 +43,7 @@ export default defineConfig({
     css: false,
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'html'],
+      reporter: ['text', 'html', 'json-summary'],
       // What the browser actually runs. The generated API types carry no logic, the entry
       // point is exercised by the browser tests rather than by jsdom, and measuring the
       // tests themselves flatters the number.

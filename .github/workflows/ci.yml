@@ -24,8 +24,9 @@ jobs:
           # setuptools-scm derives the version from tags, which a shallow clone lacks.
           fetch-depth: 0
 
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version: '0.13.15'
           enable-cache: true
 
       # No `cache: pnpm` here. This repository has no pnpm project at its root -- the two
@@ -33,7 +34,7 @@ jobs:
       # path that never gets created and fails the whole job with a Path Validation Error,
       # after the gate has already passed. Caching a few seconds of install is not worth a
       # job that reports failure on a successful run.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
 
@@ -55,6 +56,52 @@ jobs:
           name: playwright-report
           path: e2e/playwright-report/
           retention-days: 14
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-metrics
+          path: coverage-report/badges/
+          if-no-files-found: error
+          retention-days: 30
+
+  coverage-badges:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: pipeline
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: coverage-metrics
+          path: ${{ runner.temp }}/coverage-metrics
+
+      - name: Publish coverage metrics
+        run: |
+          read -r main_sha _ < <(git ls-remote --refs origin refs/heads/main)
+          if [[ "$main_sha" != "$GITHUB_SHA" ]]; then
+            exit 0
+          fi
+
+          badge_ref=refs/heads/coverage-badges
+          if [[ -n "$(git ls-remote --refs origin "$badge_ref")" ]]; then
+            git fetch --no-tags origin "$badge_ref"
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan coverage-badges
+          fi
+          cp "$RUNNER_TEMP"/coverage-metrics/{lines,branches,metrics}.json .
+          git add lines.json branches.json metrics.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Update coverage metrics for $GITHUB_SHA"
+          git push origin "HEAD:$badge_ref"
 
   # The pipeline never builds the container image, so a Dockerfile that no longer matches
   # the repository -- a manifest the frontend install now needs, a base image tag that does

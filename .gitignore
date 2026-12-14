@@ -55,3 +55,6 @@ e2e/.playwright/
 .DS_Store
 benchmark-output/
 .benchmark/
+
+# Combined Python and frontend coverage reports
+/coverage-report/

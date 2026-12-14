@@ -156,7 +156,7 @@ version: ## Print the VCS-derived build version
 
 .PHONY: clean
 clean: ## Remove build and cache artifacts
-	rm -rf dist build .pytest_cache .mypy_cache .ruff_cache .hypothesis htmlcov .coverage
+	rm -rf dist build .pytest_cache .mypy_cache .ruff_cache .hypothesis htmlcov .coverage coverage-report
 	find backend -name '__pycache__' -type d -prune -exec rm -rf {} +
 	rm -rf $(FRONTEND)/dist $(E2E)/test-results $(E2E)/playwright-report
 	rm -rf .benchmark

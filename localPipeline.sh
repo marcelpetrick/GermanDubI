@@ -189,12 +189,18 @@ uv run mypy
 stage_done
 
 stage "Backend tests"
-# The coverage floor lives in pyproject.toml and fails the run on its own.
-uv run pytest --cov --cov-report=term-missing
+# Collect branches in the same run. coverage.py combines lines and branches into one
+# percentage in that mode, so apply the existing line-only floor in the summary script.
+coverage_dir="$repo_root/coverage-report"
+mkdir -p "$coverage_dir"
+uv run pytest --cov --cov-branch --cov-fail-under=0 --cov-report=term-missing \
+  --cov-report="json:$coverage_dir/backend.json"
 stage_done
 
 stage "Frontend tests"
 (cd frontend && pnpm run test:coverage)
+uv run python scripts/coverage_summary.py "$coverage_dir/backend.json" \
+  frontend/coverage/coverage-summary.json "$coverage_dir/badges"
 stage_done
 
 # --------------------------------------------------------------------------- build
