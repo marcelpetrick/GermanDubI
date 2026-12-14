@@ -12,10 +12,11 @@ updates:
       interval: daily
     open-pull-requests-limit: 0
     # torch is pinned in pyproject.toml (tool.uv constraint-dependencies) to the last
-    # release on the CUDA 12 libraries; moving past it is a GPU-verified change, not a
-    # lockfile bump, and a Dependabot attempt can only fail to resolve.
+    # CUDA 12 release series. A move to CUDA 13 needs GPU verification. Keep
+    # security updates eligible if a patched release appears in the 2.10 series.
     ignore:
       - dependency-name: torch
+        versions: [">= 2.11"]
     commit-message:
       prefix: build(deps)
 
