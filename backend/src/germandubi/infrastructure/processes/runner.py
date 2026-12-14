@@ -317,7 +317,7 @@ class ProcessRunner:
             return
         try:
             group = os.getpgid(process.pid)
-        except (OSError, ProcessLookupError):
+        except OSError, ProcessLookupError:
             group = None
 
         try:
@@ -325,7 +325,7 @@ class ProcessRunner:
                 os.killpg(group, signal.SIGTERM)
             else:
                 process.terminate()
-        except (OSError, ProcessLookupError):
+        except OSError, ProcessLookupError:
             return
 
         deadline = time.monotonic() + _TERMINATE_GRACE_S
@@ -339,7 +339,7 @@ class ProcessRunner:
                 os.killpg(group, signal.SIGKILL)
             else:
                 process.kill()
-        except (OSError, ProcessLookupError):
+        except OSError, ProcessLookupError:
             pass
 
     def is_installed(self, program: str) -> bool:

@@ -1,6 +1,7 @@
-# Keep the exact dependency available to clean installs during the release-age window.
+# Keep these exact pins available to clean installs during the release-age window.
 minimumReleaseAgeExclude:
-  - eslint-config-prettier@10.1.9
+  - jsdom@31.3.0
+  - prettier@3.10.3
 
 # The one dependency allowed to run an install script, carried over unchanged. It is
 # currently inert: vite 8 bundles with rolldown and lists esbuild only as an optional peer,

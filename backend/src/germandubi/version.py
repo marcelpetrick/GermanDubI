@@ -53,7 +53,7 @@ def _from_scm() -> str | None:
         return None
     try:
         return str(get_version(root=str(_repository_root())))
-    except (LookupError, OSError, ValueError):
+    except LookupError, OSError, ValueError:
         return None
 
 

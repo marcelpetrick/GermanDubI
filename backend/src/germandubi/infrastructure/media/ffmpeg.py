@@ -140,7 +140,7 @@ class FFmpegToolkit:
             duration_raw = audio.get("duration")
         try:
             duration_ms = seconds_to_ms(float(duration_raw)) if duration_raw else 0
-        except (TypeError, ValueError):
+        except TypeError, ValueError:
             duration_ms = 0
         if duration_ms <= 0:
             msg = f"{path.name} reports no usable duration; it may be truncated or not media"

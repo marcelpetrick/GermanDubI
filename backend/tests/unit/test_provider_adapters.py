@@ -233,10 +233,10 @@ def test_piper_voice_loading_download_and_errors(
         def load(_path: str) -> object:
             return loaded_voice
 
-    piper = ModuleType("piper")
+    piper = ModuleType("piper_tts")
     piper.__path__ = []
     piper.PiperVoice = PiperVoice  # type: ignore[attr-defined]
-    monkeypatch.setitem(sys.modules, "piper", piper)
+    monkeypatch.setitem(sys.modules, "piper_tts", piper)
     model = voices / "voice.onnx"
     model.parent.mkdir()
     model.touch()
@@ -260,13 +260,13 @@ def test_piper_voice_loading_download_and_errors(
     with pytest.raises(ProviderUnavailableError, match="could not be loaded"):
         PiperTTSProvider(voices_dir=voices)._voice("broken")
 
-    download = ModuleType("piper.download_voices")
+    download = ModuleType("piper_tts.download_voices")
 
     def download_voice(name: str, destination: Path) -> None:
         (destination / f"{name}.onnx").touch()
 
     download.download_voice = download_voice  # type: ignore[attr-defined]
-    monkeypatch.setitem(sys.modules, "piper.download_voices", download)
+    monkeypatch.setitem(sys.modules, "piper_tts.download_voices", download)
     downloader = PiperTTSProvider(voices_dir=tmp_path / "downloaded")
     downloader._download_voice("new")
     assert (downloader.voices_dir / "new.onnx").exists()
@@ -286,9 +286,9 @@ def test_piper_empty_audio_and_synthesis_config(
     with pytest.raises(SynthesisError, match="empty audio"):
         provider.synthesize(SynthesisRequest("text", "voice", tmp_path / "empty.wav"))
 
-    config_module = ModuleType("piper.config")
+    config_module = ModuleType("piper_tts.config")
     config_module.SynthesisConfig = lambda **kwargs: kwargs  # type: ignore[attr-defined]
-    monkeypatch.setitem(sys.modules, "piper.config", config_module)
+    monkeypatch.setitem(sys.modules, "piper_tts.config", config_module)
     assert PiperTTSProvider._synthesis_config(1.25) == {"length_scale": 1.25}
 
 

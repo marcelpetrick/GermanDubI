@@ -82,7 +82,7 @@ class PiperTTSProvider:
     def is_available(self) -> bool:
         """Return whether the Piper package and its dependency stack are importable."""
         try:
-            from piper import PiperVoice  # noqa: F401
+            from piper_tts import PiperVoice  # noqa: F401
         except Exception:
             logger.debug("Piper is installed but cannot be imported", exc_info=True)
             return False
@@ -113,7 +113,7 @@ class PiperTTSProvider:
             if name in self._loaded:
                 return self._loaded[name]
             try:
-                from piper import PiperVoice
+                from piper_tts import PiperVoice
             except Exception as exc:
                 msg = (
                     "Piper is unavailable. Install or repair the optional TTS extra: "
@@ -144,7 +144,7 @@ class PiperTTSProvider:
         self.voices_dir.mkdir(parents=True, exist_ok=True)
         logger.info("downloading the Piper voice %s; this happens once", name)
         try:
-            from piper.download_voices import download_voice
+            from piper_tts.download_voices import download_voice
 
             download_voice(name, self.voices_dir)
         except ImportError as exc:
@@ -207,7 +207,7 @@ class PiperTTSProvider:
     def _synthesis_config(length_scale: float) -> Any | None:
         """Build Piper's synthesis config, or ``None`` on a version that has no such type."""
         try:
-            from piper.config import SynthesisConfig
+            from piper_tts.config import SynthesisConfig
         except ImportError:
             return None
         return SynthesisConfig(length_scale=length_scale)

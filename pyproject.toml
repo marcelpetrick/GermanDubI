@@ -16,27 +16,29 @@ classifiers = [
     "Intended Audience :: End Users/Desktop",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Multimedia :: Video",
     "Typing :: Typed",
 ]
-# See docs/project/questions.md Q-E1: 3.12 floor because the optional ML stack lags new releases.
-requires-python = ">=3.12,<3.14"
+requires-python = ">=3.14,<3.15"
 dynamic = ["version"]
 
 dependencies = [
     "alembic==1.20.1",
-    "fastapi==0.165.0",
+    # FastAPI imports its optional email type when building OpenAPI models.
+    "email-validator==2.4.0",
+    "fastapi==0.168.0",
     "pydantic==2.14.4",
-    "pydantic-settings==2.16.3",
-    "sqlalchemy==2.1.9",
+    "pydantic-settings==2.16.4",
+    "sqlalchemy==2.1.10",
     "typer==0.29.3",
-    "uvicorn[standard]==0.54.0",
-    "yt-dlp==2026.11.23",
+    "uvicorn[standard]==0.56.0",
+    "yt-dlp==2026.12.12",
     # YouTube asks for a solved JavaScript challenge before it will hand over formats.
     # Without this solver yt-dlp reports "This video is not available" for videos that are
     # plainly available, which is indistinguishable from a removed video. It also needs a
     # JavaScript runtime on PATH; see the README requirements.
-    "yt-dlp-ejs==0.8.0",
+    "yt-dlp-ejs==0.9.0",
 ]
 
 [project.optional-dependencies]
@@ -50,7 +52,7 @@ asr = [
     "av==18.1.1",
 ]
 translate = ["argostranslate==1.11.0"]
-tts = ["piper-tts==1.8.0"]
+tts = ["piper-tts==1.9.1"]
 separation = ["demucs==4.1.0"]
 
 [project.urls]
@@ -64,15 +66,15 @@ germandubi = "germandubi.cli.main:main"
 [dependency-groups]
 dev = [
     "anyio==4.16.0",
-    "coverage[toml]==7.17.5",
-    # starlette 1.6 requires httpx2 for its test client.
-    "httpx2==2.16.2",
-    "hypothesis==6.170.18",
+    "coverage[toml]==7.18.0",
+    # Starlette uses httpx2 for its test client.
+    "httpx2==2.18.1",
+    "hypothesis==6.173.3",
     "mypy==2.4.1",
     "pre-commit==4.7.0",
     "pytest==9.2.0",
     "pytest-cov==7.1.0",
-    "ruff==0.17.6",
+    "ruff==0.17.7",
     # Needed at runtime in a Git checkout so a build-generated _version.py cannot go stale.
     "setuptools-scm==10.3.4",
 ]
@@ -112,7 +114,7 @@ germandubi = ["py.typed", "**/*.sql", "**/alembic.ini", "**/*.mako"]
 # --------------------------------------------------------------------------------------
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py314"
 src = ["backend/src", "backend/tests", "scripts"]
 
 [tool.ruff.lint]
@@ -171,7 +173,7 @@ docstring-code-format = true
 # mypy
 # --------------------------------------------------------------------------------------
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.14"
 strict = true
 files = ["backend/src", "backend/tests", "scripts"]
 mypy_path = "backend/src"
@@ -187,7 +189,7 @@ exclude = ["backend/src/germandubi/infrastructure/db/migrations/versions/"]
 module = [
     "faster_whisper.*",
     "argostranslate.*",
-    "piper.*",
+    "piper_tts.*",
     "demucs.*",
     "onnxruntime.*",
     # Imported only to ask whether a GPU is usable; absent in the default install.

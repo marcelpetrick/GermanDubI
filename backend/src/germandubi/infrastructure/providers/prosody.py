@@ -107,7 +107,7 @@ class TimingProsodyProvider:
                 timeout_s=60,
                 check=False,
             )
-        except (ProcessError, OSError):
+        except ProcessError, OSError:
             return None
 
         match = _MEAN_VOLUME.search(result.stderr)

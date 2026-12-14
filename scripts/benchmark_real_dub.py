@@ -240,7 +240,7 @@ def actual_transcript_source(path: Path) -> str | None:
     """
     try:
         payload = json.loads(path.read_text())
-    except (OSError, ValueError):
+    except OSError, ValueError:
         return None
     provider = payload.get("provider_id")
     origin = payload.get("source")
