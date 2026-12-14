@@ -10,6 +10,8 @@ may occur in MINOR releases and are always listed here.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-14
+
 ### Security
 
 - Update the frontend lockfile to cross-spawn 7.1.2 and minimatch 11.0.10 to address
@@ -21,11 +23,17 @@ may occur in MINOR releases and are always listed here.
   Python 3.12 and 3.13 installations need to recreate their environment with Python 3.14.
 - Refresh the Python, Node.js, pnpm, frontend, and CI dependencies while keeping the
   compatible CUDA 12, PyAV, and TypeScript pins.
-- Report combined Python and frontend line and branch coverage in CI.
+- Report combined Python and frontend line and branch coverage in CI and publish
+  the measured values in the README.
 
 ### Fixed
 
 - Use the supported Piper module name for German speech synthesis with Piper 1.9.
+
+### Documentation
+
+- Update the development and container guides for Python 3.14 and move screenshots
+  and the original container announcement under `docs/`.
 
 ## [0.5.8] - 2026-11-27
 
