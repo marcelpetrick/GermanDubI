@@ -13,6 +13,8 @@ expect to find immediately. Detailed product and engineering material lives here
 | [`operations/`](operations/) | Running, troubleshooting, releasing, and containerising GermanDubI. |
 | [`benchmarks/`](benchmarks/) | Reproducible real-provider measurements and their context. |
 | [`reviews/`](reviews/) | Point-in-time repository reviews retained as historical evidence. |
+| [`assets/`](assets/) | Screenshots used in the documentation. |
+| [`archive/`](archive/) | [Original container release announcement](archive/container-release-announcement.md). |
 
 Start with the [product vision](product/vision.md) for intent, the
 [C4 architecture](architecture/c4.md) for the current implementation, and the

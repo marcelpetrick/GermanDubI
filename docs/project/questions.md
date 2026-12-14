@@ -199,11 +199,12 @@ when the browser cannot play the source.
 
 ## E. Process, tooling and release
 
-### Q-E1 — Python version floor? · `PROVISIONAL`
+### Q-E1 — Supported Python version? · `RESOLVED`
 
-**Provisional:** `>=3.12,<3.14`. 3.12 is the floor because the ML dependency stack
-(torch, faster-whisper, ctranslate2) lags new releases; 3.14 is excluded for the same
-reason. Revisit when the optional ML groups support it.
+**Decision:** Python 3.14 only (`>=3.14,<3.15`). The developer environment, CI and
+container builds share this version. The lockfile resolves all provider groups for
+Python 3.14, including the CUDA 12 torch pin. The real-provider workflow exercises
+the installed stacks on the same Python version.
 
 ### Q-E2 — Squash or rebase merges? · `PROVISIONAL`
 
@@ -212,7 +213,8 @@ destroy the per-commit version trace that `setuptools-scm` gives us.
 
 ### Q-E3 — Coverage floor? · `RESOLVED`
 
-**Decision:** more than 95% line coverage repository-wide (`fail_under = 95.1`), while
+**Decision:** a 95.1% backend line-coverage floor (`fail_under = 95.1`) and
+separate frontend thresholds in `frontend/vite.config.ts`, while
 continuing to prioritize domain invariants and observable behavior over metric-only tests.
 The deterministic fake-provider suite covers default CI; real-provider smoke tests remain
 separate because they require models, network access, or a GPU.

@@ -531,7 +531,7 @@ The API stays responsive even during GPU/CPU-heavy work.
 
 ### Python
 
-Use a currently supported Python 3.x release, pinned by project tooling and CI.
+Use Python 3.14. Project tooling, CI and container builds use the same minor version.
 
 The exact minor version is an implementation decision recorded in `pyproject.toml`, not hard-coded into this vision document.
 
@@ -4259,8 +4259,8 @@ The design was checked against current upstream documentation as of 2026-08-30.
 - FastAPI testing is based on Starlette/HTTPX and integrates directly with pytest:  
   https://fastapi.tiangolo.com/tutorial/testing/
 
-- Playwright's Python pytest integration supports browser E2E testing and modern browser engines:  
-  https://playwright.dev/python/docs/intro
+- [Playwright Test](https://playwright.dev/docs/intro) runs the TypeScript browser suite
+  against Chromium.
 
 - Ruff provides both Python linting and formatting:  
   https://docs.astral.sh/ruff/linter/  

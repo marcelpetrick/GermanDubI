@@ -15,6 +15,18 @@ may occur in MINOR releases and are always listed here.
 - Update the frontend lockfile to cross-spawn 7.1.2 and minimatch 11.0.10 to address
   the advisories reported by Dependabot and pnpm audit.
 
+### Changed
+
+- Require Python 3.14 for the application, development environment, and containers.
+  Python 3.12 and 3.13 installations need to recreate their environment with Python 3.14.
+- Refresh the Python, Node.js, pnpm, frontend, and CI dependencies while keeping the
+  compatible CUDA 12, PyAV, and TypeScript pins.
+- Report combined Python and frontend line and branch coverage in CI.
+
+### Fixed
+
+- Use the supported Piper module name for German speech synthesis with Piper 1.9.
+
 ## [0.5.8] - 2026-11-27
 
 ### Documentation

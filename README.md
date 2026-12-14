@@ -4,10 +4,11 @@
 [![Dependency audit](https://github.com/marcelpetrick/GermanDubI/actions/workflows/audit.yml/badge.svg?branch=main)](https://github.com/marcelpetrick/GermanDubI/actions/workflows/audit.yml)
 [![Release](https://img.shields.io/github/v/release/marcelpetrick/GermanDubI?sort=semver)](https://github.com/marcelpetrick/GermanDubI/releases)
 [![Docker image on GHCR](https://img.shields.io/badge/Docker-GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/marcelpetrick/GermanDubI/pkgs/container/germandubi)
-[![Coverage](https://img.shields.io/badge/coverage-%3E95%25-brightgreen)](pyproject.toml)
+[![Line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarcelpetrick%2FGermanDubI%2Fcoverage-badges%2Flines.json)](https://github.com/marcelpetrick/GermanDubI/blob/coverage-badges/metrics.json)
+[![Branch coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarcelpetrick%2FGermanDubI%2Fcoverage-badges%2Fbranches.json)](https://github.com/marcelpetrick/GermanDubI/blob/coverage-badges/metrics.json)
 [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
-[![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue)](pyproject.toml)
+[![Python](https://img.shields.io/badge/python-3.14-blue)](pyproject.toml)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](pyproject.toml)
 [![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)](frontend/package.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](frontend/package.json)
@@ -29,7 +30,7 @@ German dub while every intermediate stage stays inspectable and reproducible.
 
 **Note: project is generated with AI.**
 
-![GermanDubI project dashboard in the dark theme](media/DubI_currentState.png)
+![GermanDubI project dashboard in the dark theme](docs/assets/DubI_currentState.png)
 
 ---
 
@@ -62,7 +63,7 @@ separation stacks -- is installed for you by `make setup`.
 | Requirement | Notes |
 | --- | --- |
 | Linux | Primary and only supported host for `0.x` |
-| [`uv`](https://docs.astral.sh/uv/) | Provisions the pinned Python and every Python dependency |
+| [`uv`](https://docs.astral.sh/uv/) | Provisions Python 3.14 and every Python dependency |
 | Node.js 24 with `corepack` | Pinned in `.node-version`; `pnpm` comes from corepack. Also the JavaScript runtime `yt-dlp` needs to solve YouTube's challenge |
 | `ffmpeg` / `ffprobe` | Media inspection, extraction, muxing. Your package manager has them |
 
@@ -130,21 +131,21 @@ review pass on a 500-segment dub stays practical.
 <details>
 <summary>See the processing workflow</summary>
 
-![GermanDubI processing a video through the persisted pipeline](media/DubI_workflow.png)
+![GermanDubI processing a video through the persisted pipeline](docs/assets/DubI_workflow.png)
 
 </details>
 
 <details>
 <summary>See all pipeline stages</summary>
 
-![GermanDubI help page explaining the sixteen pipeline stages](media/DubI_stages.png)
+![GermanDubI help page explaining the sixteen pipeline stages](docs/assets/DubI_stages.png)
 
 </details>
 
 <details>
 <summary>See segment review and correction</summary>
 
-![GermanDubI segment table and correction editor](media/DubI_review.png)
+![GermanDubI segment table and correction editor](docs/assets/DubI_review.png)
 
 </details>
 

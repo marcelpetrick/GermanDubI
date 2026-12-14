@@ -345,7 +345,7 @@ Two fields the registries do **not** take from the image, worth setting once per
 repository uses, because it earns its place:
 
 ```
-Like Dobby, the house-elf, but for dubbing — a local-first workstation that turns an English video into an editable, synchronized German dub.
+Like Dobby the house-elf, but for dubbing, GermanDubI is a local-first workstation for turning English narration into an editable, synchronized German dub.
 ```
 
 **Long description** — the page body, rendered as Markdown on Docker Hub and Quay. Paste
@@ -358,8 +358,8 @@ this:
 press *Create German Dub*, and get an editable, synchronized German dub — with every
 intermediate stage inspectable and reproducible.
 
-**Nothing leaves your machine** except the URL you paste. Recognition, translation, speech
-and separation all run locally. No account, no API key, no upload.
+Recognition, translation, speech synthesis and separation run locally. The app uses the
+network to fetch YouTube sources and provider models. No service account or API key is required.
 
 ## Run it
 

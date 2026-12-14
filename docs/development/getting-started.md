@@ -1,7 +1,7 @@
 # Development workflow
 
 Four things must be on the machine already: `uv`, Node 24 with `corepack`, and
-`ffmpeg`/`ffprobe`. `uv` provisions the Python pinned in `.python-version`; corepack
+`ffmpeg`/`ffprobe`. `uv` provisions Python 3.14 from `.python-version`; corepack
 provisions `pnpm`; everything else -- including `yt-dlp` and the JavaScript challenge solver
 it needs -- is a declared dependency and is installed for you.
 
@@ -68,6 +68,17 @@ script CI runs, so a green run here means a green run there:
 
 It checks prerequisites, installs from the lockfiles, runs every gate, builds both
 distributions, runs the browser workflow, and smoke-tests the production server.
+
+The pipeline measures executable lines and branches in the Python package and browser
+source. It checks the Python line floor in `pyproject.toml` independently of branch coverage
+and enforces the Vitest thresholds in `frontend/vite.config.ts`. Aggregate metrics sum the
+covered and total counts across both components. The existing scopes exclude generated
+files, Alembic migrations and the browser bootstrap. The migration and bootstrap paths
+are exercised separately by integration and browser tests.
+
+The combined counts are in `coverage-report/badges/metrics.json`. Successful CI runs on
+`main` publish the counts and commit SHA to the
+[`coverage-badges` data branch](https://github.com/marcelpetrick/GermanDubI/tree/coverage-badges).
 
 ## Deterministic browser test
 

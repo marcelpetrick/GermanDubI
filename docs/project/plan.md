@@ -718,7 +718,7 @@ diarization.
   disposition comment, and alert #45 was marked fixed. The lock resolves certifi to
   `2026.11.20`. The TypeScript, PyAV, and CUDA 12 compatibility pins are explained above.
   [PR comment](https://github.com/marcelpetrick/GermanDubI/pull/7#issuecomment-7220319523)
-  [Alert](https://github.com/marcelpetrick/GermanDubI/security/dependabot/45)
+  [Alert (maintainer access)](https://github.com/marcelpetrick/GermanDubI/security/dependabot/45)
 - **Documentation and review.** The README describes the shipped app and includes Docker,
   audit, and stack badges. The release guide now covers pushing one tag and retrying failed
   jobs. The branch matched `origin/main` when `reviewBranch` ran. A separate review of the
@@ -733,3 +733,23 @@ diarization.
   still needs an NVIDIA Container Toolkit host. Optional registry publishing, the accepted
   provider advisories, and the remaining review findings are tracked separately. No release
   or CI job was pending at handoff.
+
+## Maintenance verification · 2026-12-14
+
+- Python 3.14 is now the sole supported interpreter. The lean container starts on 3.14,
+  all 25 real-provider contract tests passed on CPU, and a 30-second German dub of
+  generated English narration exported with German and English audio and subtitles.
+- Dependabot PRs #8 and #9 were incorporated in `373e0a2`. GitHub closed both PRs and
+  marked alerts #46–48 fixed. Routine version-update PRs remain disabled. The torch
+  exclusion now covers CUDA 13 releases, so a security fix in the 2.10 series can
+  still be considered within the CUDA 12 constraint.
+- On the existing coverage scope, combined line coverage moved from 93.21% to 93.82%
+  and combined branch coverage from 78.69% to 80.27%. CI publishes both metrics from
+  covered and total counts. The 99% targets remain open. The next gaps to address
+  include frontend request and editor error paths, and backend worker retry and export
+  failure paths.
+- TypeScript 5.9.3 remains within the peer ranges of OpenAPI TypeScript 7.13.0 and
+  typescript-eslint 8.75.0. PyAV stays on 18.1.1 until a stable faster-whisper
+  includes its decoder fix. The optional torch and stanza audit findings listed above
+  still need a GPU-verified CUDA migration and an Argos release with a patched stanza,
+  respectively.
