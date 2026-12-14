@@ -30,8 +30,9 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version: '0.13.15'
           enable-cache: true
 
       # espeak-ng speaks the offline narration fixture the first dub uses.
@@ -43,7 +44,7 @@ jobs:
       # available", which points nowhere near the cause.
       - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with:
-          deno-version: v2.x
+          deno-version: v2.9.9
 
       - name: Install every real provider
         run: make install-providers
