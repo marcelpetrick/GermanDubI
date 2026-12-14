@@ -7,7 +7,6 @@
 [![Line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarcelpetrick%2FGermanDubI%2Fcoverage-badges%2Flines.json)](https://github.com/marcelpetrick/GermanDubI/blob/coverage-badges/metrics.json)
 [![Branch coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmarcelpetrick%2FGermanDubI%2Fcoverage-badges%2Fbranches.json)](https://github.com/marcelpetrick/GermanDubI/blob/coverage-badges/metrics.json)
 [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
-
 [![Python](https://img.shields.io/badge/python-3.14-blue)](pyproject.toml)
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](pyproject.toml)
 [![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)](frontend/package.json)
