@@ -10,6 +10,11 @@ may occur in MINOR releases and are always listed here.
 
 ## [Unreleased]
 
+### Security
+
+- Update the frontend lockfile to cross-spawn 7.1.2 and minimatch 11.0.10 to address
+  the advisories reported by Dependabot and pnpm audit.
+
 ## [0.5.8] - 2026-11-27
 
 ### Documentation
