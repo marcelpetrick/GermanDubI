@@ -1,0 +1,31 @@
+{
+  "commit": "9edf7234b9c0fee9d17cbdc127240bd9b20f2287",
+  "lines": {
+    "backend": {
+      "covered": 4910,
+      "total": 5150
+    },
+    "frontend": {
+      "covered": 357,
+      "total": 464
+    },
+    "combined": {
+      "covered": 5267,
+      "total": 5614
+    }
+  },
+  "branches": {
+    "backend": {
+      "covered": 707,
+      "total": 816
+    },
+    "frontend": {
+      "covered": 262,
+      "total": 390
+    },
+    "combined": {
+      "covered": 969,
+      "total": 1206
+    }
+  }
+}
