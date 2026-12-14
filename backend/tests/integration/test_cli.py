@@ -166,7 +166,7 @@ def test_dub_runs_the_fake_pipeline_and_prints_the_export(
 ) -> None:
     monkeypatch.setattr(cli, "get_settings", lambda: settings)
 
-    result = runner.invoke(cli.app, ["dub", str(cli_clip)])
+    result = runner.invoke(cli.app, ["dub", str(cli_clip)], env={"COLUMNS": "240"})
 
     assert result.exit_code == 0, result.output
     assert "Fake narration clip" in result.stdout
