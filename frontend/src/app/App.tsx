@@ -6,7 +6,7 @@ import { HelpPage } from '@/features/help/HelpPage';
 import { HomePage } from '@/features/projects/HomePage';
 import { ProjectPage } from '@/features/projects/ProjectPage';
 import { useMeta } from '@/hooks/queries';
-import { useT } from '@/i18n/LocaleProvider';
+import { useT } from '@/i18n/localeContext';
 
 function NotFound() {
   const t = useT();

@@ -1,7 +1,7 @@
 import type { Job, Run } from '@/api/types';
 import { CATALOGUES } from '@/i18n/locales';
 import type { TranslationKey } from '@/i18n/en';
-import { useT } from '@/i18n/LocaleProvider';
+import { useT } from '@/i18n/localeContext';
 
 /** Persisted pipeline progress, optionally enriched by the latest live event detail. */
 export function PipelineProgress({ run, liveDetail }: { run: Run; liveDetail: string | null }) {

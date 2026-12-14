@@ -4,7 +4,7 @@ import type { Segment, SegmentList } from '@/api/types';
 import { ErrorAlert } from '@/components/ErrorAlert';
 import { SegmentEditor } from '@/features/segments/SegmentEditor';
 import type { TranslationKey } from '@/i18n/en';
-import { useT } from '@/i18n/LocaleProvider';
+import { useT } from '@/i18n/localeContext';
 import { describeFlag, formatDeviation, formatTimestamp } from '@/lib/format';
 
 /**

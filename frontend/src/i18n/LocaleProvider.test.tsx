@@ -3,7 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { LanguageSwitcher } from '@/components/Switchers';
-import { LocaleProvider, useT } from '@/i18n/LocaleProvider';
+import { useT } from '@/i18n/localeContext';
+import { LocaleProvider } from '@/i18n/LocaleProvider';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 
 function Probe() {

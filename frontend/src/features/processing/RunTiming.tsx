@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import type { Run } from '@/api/types';
-import { useLocale, useT } from '@/i18n/LocaleProvider';
+import { useLocale, useT } from '@/i18n/localeContext';
 import { elapsedMs, formatClock, formatDuration } from '@/lib/format';
 
 /** How often the "running for" figure is recomputed. */

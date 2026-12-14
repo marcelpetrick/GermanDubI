@@ -1,8 +1,8 @@
 /** Theme and interface-language controls, small enough to live in the header. */
 
-import { useLocale, useT } from '@/i18n/LocaleProvider';
+import { useLocale, useT } from '@/i18n/localeContext';
 import { LOCALE_NAMES, LOCALES, type Locale } from '@/i18n/locales';
-import { THEME_PREFERENCES, useTheme } from '@/theme/ThemeProvider';
+import { THEME_PREFERENCES, useTheme } from '@/theme/themeContext';
 
 /** Light / dark / follow-the-system, as a three-way toggle. */
 export function ThemeSwitcher() {

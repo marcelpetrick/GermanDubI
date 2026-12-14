@@ -12,7 +12,7 @@ import {
 } from '@/hooks/queries';
 import { VoicePicker } from '@/features/projects/VoicePicker';
 import type { TranslationKey } from '@/i18n/en';
-import { useT } from '@/i18n/LocaleProvider';
+import { useT } from '@/i18n/localeContext';
 import { formatDuration } from '@/lib/format';
 
 /** States in which a project is doing work that can be stopped. */

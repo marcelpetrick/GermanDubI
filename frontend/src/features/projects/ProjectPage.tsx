@@ -4,7 +4,7 @@ import { mediaUrl } from '@/api/client';
 import type { ProjectDetail } from '@/api/types';
 import { ErrorAlert } from '@/components/ErrorAlert';
 import type { TranslationKey } from '@/i18n/en';
-import { useT } from '@/i18n/LocaleProvider';
+import { useT } from '@/i18n/localeContext';
 import { PipelineProgress } from '@/features/processing/PipelineProgress';
 import { RunTiming } from '@/features/processing/RunTiming';
 import { SegmentWorkspace } from '@/features/segments/SegmentWorkspace';

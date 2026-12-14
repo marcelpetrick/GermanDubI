@@ -1,6 +1,6 @@
 import { ApiError } from '@/api/client';
 import type { TranslationKey } from '@/i18n/en';
-import { useT } from '@/i18n/LocaleProvider';
+import { useT } from '@/i18n/localeContext';
 import { CATALOGUES } from '@/i18n/locales';
 
 /** Error codes with a heading of their own; anything else falls back to the generic one. */

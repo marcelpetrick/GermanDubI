@@ -9,32 +9,10 @@
  * buttons are in, which is why the language menu says so.
  */
 
-import {
-  createContext,
-  type ReactNode,
-  use,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
+import { type ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
 
-import {
-  CATALOGUES,
-  initialLocale,
-  interpolate,
-  type Locale,
-  LOCALE_STORAGE_KEY,
-  type Translate,
-} from './locales';
-
-interface LocaleContextValue {
-  locale: Locale;
-  setLocale: (next: Locale) => void;
-  t: Translate;
-}
-
-const LocaleContext = createContext<LocaleContextValue | null>(null);
+import { LocaleContext, type LocaleContextValue } from './localeContext';
+import { CATALOGUES, initialLocale, interpolate, type Locale, LOCALE_STORAGE_KEY } from './locales';
 
 /** Provides the active interface language. */
 export function LocaleProvider({ children }: { children: ReactNode }) {
@@ -63,16 +41,4 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   }, [locale, setLocale]);
 
   return <LocaleContext value={value}>{children}</LocaleContext>;
-}
-
-/** Return the translator and the active locale. */
-export function useLocale(): LocaleContextValue {
-  const value = use(LocaleContext);
-  if (!value) throw new Error('useLocale must be used inside a LocaleProvider.');
-  return value;
-}
-
-/** Return just the translate function, which is what most components need. */
-export function useT(): Translate {
-  return useLocale().t;
 }

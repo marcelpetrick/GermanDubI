@@ -5,7 +5,7 @@ import type { Segment } from '@/api/types';
 import { ErrorAlert } from '@/components/ErrorAlert';
 import { useSegmentAction, useUpdateSegment } from '@/hooks/queries';
 import type { TranslationKey } from '@/i18n/en';
-import { useT } from '@/i18n/LocaleProvider';
+import { useT } from '@/i18n/localeContext';
 import { formatTimestamp } from '@/lib/format';
 
 /** Local editor for one segment; every save creates a backend revision and regeneration run. */

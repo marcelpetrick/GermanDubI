@@ -9,49 +9,17 @@
  * it a dark-mode reader sees a white flash on every load.
  */
 
+import { type ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
+
 import {
-  createContext,
-  type ReactNode,
-  use,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from 'react';
-
-export const THEME_PREFERENCES = ['light', 'dark', 'system'] as const;
-export type ThemePreference = (typeof THEME_PREFERENCES)[number];
-type ResolvedTheme = 'light' | 'dark';
-
-const STORAGE_KEY = 'germandubi.theme';
-const DARK_QUERY = '(prefers-color-scheme: dark)';
-
-function isPreference(value: unknown): value is ThemePreference {
-  return THEME_PREFERENCES.includes(value as ThemePreference);
-}
-
-/** Read the stored preference, tolerating a browser that refuses storage entirely. */
-export function readStoredPreference(): ThemePreference {
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    return isPreference(stored) ? stored : 'system';
-  } catch {
-    // Private windows and blocked site data throw on access rather than returning null.
-    return 'system';
-  }
-}
-
-function prefersDark(): boolean {
-  return window.matchMedia(DARK_QUERY).matches;
-}
-
-interface ThemeContextValue {
-  preference: ThemePreference;
-  resolved: ResolvedTheme;
-  setPreference: (next: ThemePreference) => void;
-}
-
-const ThemeContext = createContext<ThemeContextValue | null>(null);
+  DARK_QUERY,
+  prefersDark,
+  readStoredPreference,
+  type ResolvedTheme,
+  STORAGE_KEY,
+  ThemeContext,
+  type ThemePreference,
+} from './themeContext';
 
 /** Provides the active theme and applies it to the document. */
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -93,11 +61,4 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 
   return <ThemeContext value={value}>{children}</ThemeContext>;
-}
-
-/** Return the active theme and a setter. */
-export function useTheme(): ThemeContextValue {
-  const value = use(ThemeContext);
-  if (!value) throw new Error('useTheme must be used inside a ThemeProvider.');
-  return value;
 }

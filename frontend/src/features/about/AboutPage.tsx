@@ -1,6 +1,6 @@
 /** Who made this, what it is built on, and under what terms. */
 
-import { useT } from '@/i18n/LocaleProvider';
+import { useT } from '@/i18n/localeContext';
 import { useMeta, useProviders } from '@/hooks/queries';
 
 const REPOSITORY = 'https://github.com/marcelpetrick/GermanDubI';

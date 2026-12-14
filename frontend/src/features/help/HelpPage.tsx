@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import type { Stage } from '@/api/types';
 import { useHealth } from '@/hooks/queries';
 import type { TranslationKey } from '@/i18n/en';
-import { useT } from '@/i18n/LocaleProvider';
+import { useT } from '@/i18n/localeContext';
 
 /**
  * Every stage, in execution order, with the key that explains it.

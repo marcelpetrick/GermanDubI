@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 
 import { api } from '@/api/client';
 import { useVoices } from '@/hooks/queries';
-import { useT } from '@/i18n/LocaleProvider';
+import { useT } from '@/i18n/localeContext';
 
 /**
  * Choose the German narrator, and hear it first.
